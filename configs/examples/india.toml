@@ -1,0 +1,36 @@
+title = "India · distance from border"
+subtitle = "Rings at 100 / 250 / 500 km beyond the border · geodesic distances from Delhi"
+theme = "midnight"
+output = ["out/india.png", "out/india.html"]
+scale = "50m"
+projection = "auto"
+
+[country]
+name = "India"
+border = "full"
+parts = "all"
+rings_out_km = [100, 250, 500]
+ring_style = "gradient"
+
+[[points]]
+name = "Delhi"
+[[points]]
+name = "Mumbai"
+[[points]]
+name = "Chennai"
+
+[[lines]]
+from = "Delhi"
+to = "Mumbai"
+label = "auto"
+[[lines]]
+from = "Delhi"
+to = "Chennai"
+label = "auto"
+
+[options]
+show_cities_min_pop = 3_000_000
+graticule = true
+scale_bar = true
+dpi = 150
+size_in = [10, 10.5]

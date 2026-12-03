@@ -1,0 +1,31 @@
+title = "Japan · reach beyond the coast"
+subtitle = "Outward rings at 50 / 100 / 200 km · every island grows its own bubble"
+theme = "neon"
+output = ["out/japan.png", "out/japan.html"]
+scale = "50m"
+
+[country]
+name = "Japan"
+border = "full"
+parts = "all"
+rings_out_km = [50, 100, 200]
+ring_style = "gradient"
+
+[[points]]
+name = "Tokyo"
+[[points]]
+name = "Sapporo"
+[[points]]
+name = "Naha"
+
+[[lines]]
+from = "Tokyo"
+to = "Sapporo"
+[[lines]]
+from = "Tokyo"
+to = "Naha"
+
+[options]
+show_cities_min_pop = 1_500_000
+dpi = 150
+size_in = [10, 10]

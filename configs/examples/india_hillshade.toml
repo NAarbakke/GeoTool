@@ -1,0 +1,29 @@
+title = "India · shaded relief with border rings"
+subtitle = "Rings at 150 / 300 / 500 km · Delhi–Mumbai geodesic"
+theme = "midnight"
+output = ["out/india_hillshade.png", "out/india_hillshade.html"]
+
+[country]
+name = "India"
+rings_out_km = [150, 300, 500]
+
+[[points]]
+name = "Delhi"
+[[points]]
+name = "Mumbai"
+
+[[lines]]
+from = "Delhi"
+to = "Mumbai"
+
+[terrain]
+style = "hillshade"
+azimuth = 315
+altitude = 40
+blend = "soft"
+
+[options]
+show_cities_min_pop = 0
+graticule = false
+dpi = 150
+size_in = [10, 10.5]

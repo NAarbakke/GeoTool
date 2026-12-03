@@ -1,0 +1,30 @@
+title = "Switzerland · shaded relief"
+subtitle = "Land border with 20 km inward ring · Zurich–Geneva"
+theme = "atlas"
+output = ["out/switzerland_hillshade.png", "out/switzerland_hillshade.html"]
+scale = "10m"
+
+[country]
+name = "Switzerland"
+border = "land"
+rings_in_km = [20]
+
+[[points]]
+name = "Zurich"
+[[points]]
+name = "Geneva"
+
+[[lines]]
+from = "Zurich"
+to = "Geneva"
+
+[terrain]
+style = "hillshade"
+azimuth = 315
+altitude = 35
+
+[options]
+pad_km = 40
+show_cities_min_pop = 0
+dpi = 150
+size_in = [10, 7.4]

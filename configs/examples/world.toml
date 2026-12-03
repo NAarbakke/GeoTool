@@ -1,0 +1,26 @@
+title = "London → Tokyo → Sydney"
+subtitle = "Great-circle arcs on a Robinson world map"
+theme = "atlas"
+output = ["out/world.png", "out/world.html"]
+projection = "robinson"
+scale = "110m"
+
+[[points]]
+name = "London"
+[[points]]
+name = "Tokyo"
+[[points]]
+name = "Sydney"
+
+[[lines]]
+from = "London"
+to = "Tokyo"
+[[lines]]
+from = "Tokyo"
+to = "Sydney"
+
+[options]
+show_cities_min_pop = 0
+graticule = true
+dpi = 150
+size_in = [12, 7.4]

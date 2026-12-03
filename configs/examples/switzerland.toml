@@ -1,0 +1,27 @@
+title = "Switzerland · how far from a land border?"
+subtitle = "Inward rings at 10 / 20 / 40 km from the land border · % of the country still farther away"
+theme = "paper"
+output = ["out/switzerland.png", "out/switzerland.html"]
+scale = "10m"
+
+[country]
+name = "Switzerland"
+border = "land"
+parts = "all"
+rings_in_km = [10, 20, 40]
+ring_style = "bands"
+
+[[points]]
+name = "Zurich"
+[[points]]
+name = "Bern"
+[[points]]
+name = "Geneva"
+
+[options]
+show_cities_min_pop = 0
+graticule = false
+lakes = true
+north_arrow = true
+dpi = 150
+size_in = [10, 7.6]

@@ -1,0 +1,27 @@
+title = "Greece · distance from the coast"
+subtitle = "Coast-only rings at 25 / 50 / 100 km: mainland only vs all islands"
+theme = "mono"
+output = ["out/greece.png", "out/greece.html"]
+scale = "50m"
+
+[country]
+name = "Greece"
+border = "coast"
+rings_out_km = [25, 50, 100]
+rings_in_km = [25, 50]
+ring_style = "gradient"
+
+[[panels]]
+title = "Mainland only"
+parts = "mainland"
+[[panels]]
+title = "All parts (islands included)"
+parts = "all"
+
+[[points]]
+name = "Athens"
+
+[options]
+show_cities_min_pop = 0
+dpi = 150
+size_in = [8, 8]

@@ -1,0 +1,26 @@
+title = "Nepal"
+subtitle = "ridgeline elevation · the roof of the world"
+theme = "paper"
+output = ["out/nepal_ridgeline.png", "out/nepal_ridgeline.html"]
+
+[country]
+name = "Nepal"
+
+[[points]]
+name = "Kathmandu"
+[[points]]
+name = "Mount Everest"
+lat = 27.988
+lon = 86.925
+
+[terrain]
+style = "ridgeline"
+line_count = 90
+height_scale = 2.6
+sea = "hidden"
+
+[options]
+pad_km = 150
+margin = 0.0
+dpi = 150
+size_in = [10, 7]

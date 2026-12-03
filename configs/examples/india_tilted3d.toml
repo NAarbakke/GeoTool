@@ -1,0 +1,21 @@
+title = "India · tilted relief"
+subtitle = "80× vertical exaggeration · rings at 250 / 500 km"
+theme = "midnight"
+output = ["out/india_tilted3d.png", "out/india_tilted3d.html"]
+
+[country]
+name = "India"
+rings_out_km = [250, 500]
+
+[terrain]
+style = "tilted3d"
+exaggeration = 80
+view_elev = 42
+view_azim = -90
+zoom = 1.4
+
+[options]
+pad_km = 600
+margin = 0.0
+dpi = 150
+size_in = [12, 9]
