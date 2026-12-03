@@ -1,0 +1,21 @@
+title = "Italia"
+subtitle = "Alps · Apennines · Etna"
+theme = "neon"
+output = ["out/showcase/italy_ridgeline.png"]
+
+[country]
+name = "Italy"
+
+[terrain]
+style = "ridgeline"
+line_count = 110
+height_scale = 1.6
+fill_gradient = true
+sea = "faint"
+draw_border = false
+
+[options]
+pad_km = 120
+margin = 0.0
+dpi = 160
+size_in = [9, 10]

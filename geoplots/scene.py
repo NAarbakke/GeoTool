@@ -153,9 +153,14 @@ def build_scene(spec: Spec, size_in=None, for_web: bool = False) -> Scene:
         b = model.ring_poly_m.buffer(pad * 1000, quad_segs=4) if pad else model.poly_m
         if cspec.get("parts") == "mainland" or pad:
             b = unary_union([b, model.ring_poly_m])
-        hull = geo.aeqd_to_lonlat(b.convex_hull, model.crs, lon0, densify_m=50_000)
+        hull_m = b.convex_hull
+        with warnings.catch_warnings():          # a hull around a pole has no lon/lat ring; the
+            warnings.simplefilter("ignore")      # metre hull below still frames the view
+            hull = geo.aeqd_to_lonlat(hull_m, model.crs, lon0, densify_m=50_000)
         for poly in geo.iter_polys(hull):
             all_ll.append(np.asarray(poly.exterior.coords))
+        n_hull = len(all_ll)
+        hull_xy = np.asarray(hull_m.exterior.coords)
     for a, bb, m, coords, _ in arcs_raw:
         all_ll.append(coords)
     for p in points:
@@ -176,6 +181,8 @@ def build_scene(spec: Spec, size_in=None, for_web: bool = False) -> Scene:
     elif spec.center:
         lon0, lat0 = spec.center
     radius_km = float(geo.angular_distance(lon0, lat0, pts[:, 0], pts[:, 1]).max()) * 111.2
+    if model is not None and not spec.center:    # AEQD distance from the centre is exact
+        radius_km = max(radius_km, float(np.hypot(hull_xy[:, 0], hull_xy[:, 1]).max()) / 1000)
     display = geo.choose_display(spec.projection, lon0, lat0, radius_km, lats=pts[:, 1])
     if display.kind == "aeqd" and model is not None and not spec.center:
         display = geo.Display("aeqd", model.lon0, model.lat0, view_deg=radius_km / 111.2)
@@ -183,7 +190,10 @@ def build_scene(spec: Spec, size_in=None, for_web: bool = False) -> Scene:
 
     # view box in display coords
     xs, ys = [], []
-    for c in all_ll:
+    direct = model is not None and display.kind == "aeqd" and display.crs == model.crs
+    if direct:                                   # frame the country in metres, not via lon/lat
+        xs += list(hull_xy[:, 0]); ys += list(hull_xy[:, 1])
+    for c in (all_ll[n_hull:] if direct else all_ll):
         segs = display.project_lines(c) if len(c) > 1 else [display.fwd_xy(c)]
         for s in segs:
             s = s[np.isfinite(s).all(1)]
@@ -306,9 +316,17 @@ def load_basemap(sc: Scene, for_web: bool = False) -> dict:
             return None
         if g is None or g.is_empty:
             return None
-        if not g.intersects(clip):
-            return None
-        g = g.intersection(clip)
+        try:
+            if not g.is_valid:
+                g = shapely.make_valid(g)
+            if not g.intersects(clip):
+                return None
+            g = g.intersection(clip)
+        except shapely.errors.GEOSException:
+            try:                         # last resort: a zero-width buffer rebuilds the polygon
+                g = (g.buffer(0) if polygon else g).intersection(clip)
+            except shapely.errors.GEOSException:
+                return None
         g = geo.polygonal(g) if polygon else geo.lineal(g)
         if g.is_empty:
             return None

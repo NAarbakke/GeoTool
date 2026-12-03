@@ -287,6 +287,11 @@ class BorderModel:
         crs = aeqd(round(lon0, 4), round(lat0, 4))
         poly_m = shapely.make_valid(to_aeqd(country.geom, crs))
         poly_m = polygonal(poly_m)
+        x0, _, x1, _ = country.geom.bounds
+        if x0 < -179.9 and x1 > 179.9:
+            # Natural Earth splits polygons at ±180. In AEQD the halves touch again: fuse them so
+            # the cut is not treated as a border (a 50 m close/open leaves real edges untouched).
+            poly_m = polygonal(unary_union([p.buffer(50, quad_segs=2) for p in iter_polys(poly_m)]).buffer(-50, quad_segs=2))
         if parts == "mainland":
             ring_poly = max(iter_polys(poly_m), key=lambda p: p.area)
         else:
@@ -578,6 +583,7 @@ class Display:
             disk = Point(0, 0).buffer(R_EARTH * math.pi / 2 * 0.9995, quad_segs=128)
             gm = gm.intersection(disk) if gm.geom_type != "Point" else gm
             gm = shapely.transform(gm, lambda c: np.c_[_aeqd_to_ortho(c[:, 0], c[:, 1])])
+            gm = _clean(gm)              # squashing near the horizon can create self-touching rings
         return gm
 
     def project_lines(self, coords_ll) -> list[np.ndarray]:

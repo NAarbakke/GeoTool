@@ -411,8 +411,9 @@ def draw_legend(ax, sc: Scene, theme, terrain=False):
     if not sc.arcs or not sc.spec.options.get("legend", True) or len(sc.arcs) < 2:
         return
     lines = [f"{a.a.name} → {a.b.name}: {a.m.km:,.0f} km" for a in sc.arcs]
-    total = sum(a.m.km for a in sc.arcs)
-    lines.append(f"Total: {total:,.0f} km")
+    chained = all(p.b is q.a for p, q in zip(sc.arcs[:-1], sc.arcs[1:]))
+    if chained:                      # a route: the total means something; for a hub it doesn't
+        lines.append(f"Total: {sum(a.m.km for a in sc.arcs):,.0f} km")
     ax.text(0.985, 0.985, "\n".join(lines), transform=ax.transAxes, ha="right", va="top", fontsize=8.5,
             color=theme["legend_text"], zorder=14, linespacing=1.5,
             bbox=dict(boxstyle="round,pad=0.6", fc=theme["legend_bg"], ec=theme["neighbour_edge"], lw=0.5))

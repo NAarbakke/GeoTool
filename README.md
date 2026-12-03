@@ -10,6 +10,18 @@ and JavaScript libraries are all in this folder. There are no tile servers, CDNs
 |---|---|
 | ![India rings](docs/reference/smoke_test_output.png) | ![Ridgeline](docs/reference/terrain_ridgeline.png) |
 
+## Showcase
+
+Specs in `configs/showcase/`; render with `python -m geoplots render configs/showcase/*.toml`.
+
+| | |
+|---|---|
+| ![Dubai globe](docs/showcase/dubai_globe.jpg) **Orthographic globe**: great circles from Dubai; routes to New York and Sydney run over the horizon | ![Russia](docs/showcase/russia_accurate.jpg) **Accurate mode**: Russia's rings buffered piecewise in local projections across 10,000 km |
+| ![Himalaya](docs/showcase/himalaya_hillshade.jpg) **Shaded relief** with a border ring and geodesic lines | ![Italy](docs/showcase/italy_ridgeline.jpg) **Ridgeline** with an elevation-tinted fill (neon theme) |
+| ![Chile](docs/showcase/chile.jpg) **Inward rings**: how much of Chile lies more than 25 / 50 / 100 km from its edge | ![Japan](docs/showcase/japan_tilted3d.jpg) **Tilted 3D** with the offshore ring draped over the sea |
+
+An orbiting 3D GIF: `python -m geoplots animate configs/examples/india_tilted3d.toml -o out/india_orbit.gif`.
+
 ## Install (one time, needs the network)
 
 ```bash
@@ -244,10 +256,11 @@ namespace and attribution or licence text inside the vendored libraries.
 ```
 geoplots/        data.py  geo.py  scene.py  spec.py  styles.py  render_static.py  render_web.py
                  animate.py  terrain.py  render_terrain.py  __main__.py
-configs/examples/   example specs
+configs/examples/   example specs (one per feature)
+configs/showcase/   larger showcase maps
 tests/              pytest suite (offline)
 scripts/            install.sh, install.ps1, fetch_elevation.py
-docs/               build prompt (PROMPT.md) and reference/ scripts + images
+docs/               build prompt (PROMPT.md), reference/ scripts + images, showcase/ gallery
 data/ vendor/       bundled map data, elevation, fonts, JS libraries
 ```
 

@@ -1,0 +1,42 @@
+title = "The Himalaya"
+subtitle = "Shaded relief · Kathmandu to the summit of Everest, Delhi to Lhasa"
+theme = "midnight"
+output = ["out/showcase/himalaya_hillshade.png", "out/showcase/himalaya_hillshade.html"]
+
+[country]
+name = "Nepal"
+rings_out_km = [250]
+
+[[points]]
+name = "Kathmandu"
+[[points]]
+name = "Everest"
+lat = 27.988
+lon = 86.925
+[[points]]
+name = "K2"
+lat = 35.881
+lon = 76.513
+[[points]]
+name = "Lhasa"
+[[points]]
+name = "Delhi"
+
+[[lines]]
+from = "Kathmandu"
+to = "Everest"
+[[lines]]
+from = "Delhi"
+to = "Lhasa"
+
+[terrain]
+style = "hillshade"
+azimuth = 315
+altitude = 35
+
+[options]
+pad_km = 650
+show_cities_min_pop = 0
+graticule = false
+dpi = 160
+size_in = [12, 9]

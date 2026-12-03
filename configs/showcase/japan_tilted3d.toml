@@ -1,0 +1,21 @@
+title = "Japan · tilted relief"
+subtitle = "Mountains drawn at 60× true height · 100 km offshore ring"
+theme = "midnight"
+output = ["out/showcase/japan_tilted3d.png"]
+
+[country]
+name = "Japan"
+rings_out_km = [100]
+
+[terrain]
+style = "tilted3d"
+exaggeration = 60
+view_elev = 45
+view_azim = -90
+zoom = 1.35
+
+[options]
+pad_km = 150
+margin = 0.0
+dpi = 130
+size_in = [12, 9]

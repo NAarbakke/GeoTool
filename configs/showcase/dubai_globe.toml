@@ -1,0 +1,37 @@
+title = "Dubai to the world"
+subtitle = "Great-circle routes on an orthographic globe · New York and Sydney lie over the horizon"
+theme = "neon"
+output = ["out/showcase/dubai_globe.png", "out/showcase/dubai_globe.html"]
+projection = "orthographic"
+scale = "110m"
+center = [52, 28]
+
+[[points]]
+name = "Dubai"
+[[lines]]
+from = "Dubai"
+to = "London"
+[[lines]]
+from = "Dubai"
+to = "New York"
+[[lines]]
+from = "Dubai"
+to = "Tokyo"
+[[lines]]
+from = "Dubai"
+to = "Sydney"
+[[lines]]
+from = "Dubai"
+to = "Johannesburg"
+[[lines]]
+from = "Dubai"
+to = "Singapore"
+[[lines]]
+from = "Dubai"
+to = "Moscow"
+
+[options]
+show_cities_min_pop = 0
+graticule = true
+dpi = 160
+size_in = [10, 10.6]

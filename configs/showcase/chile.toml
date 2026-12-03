@@ -1,0 +1,29 @@
+title = "Chile · never far from the edge"
+subtitle = "4,300 km long · inward rings at 25 / 50 / 100 km"
+theme = "paper"
+output = ["out/showcase/chile.png", "out/showcase/chile.html"]
+scale = "50m"
+
+[country]
+name = "Chile"
+border = "full"
+parts = "mainland"
+rings_in_km = [25, 50, 100]
+rings_out_km = [100]
+ring_style = "bands"
+
+[[points]]
+name = "Santiago"
+[[points]]
+name = "Punta Arenas"
+[[points]]
+name = "Arica"
+[[lines]]
+from = "Arica"
+to = "Punta Arenas"
+
+[options]
+show_cities_min_pop = 0
+ring_label_bearing = 270
+dpi = 160
+size_in = [7, 12]

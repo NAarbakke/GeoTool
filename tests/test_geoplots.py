@@ -212,3 +212,10 @@ def test_cli_near(capsys):
     main(["near", "--lat", "26.9", "--lon", "70.9", "--country", "IND"])
     out = capsys.readouterr().out
     assert "inside India" in out and "km" in out
+
+
+def test_antimeridian_split_country_is_fused():
+    """Russia's Chukotka is split at ±180 in Natural Earth; 'mainland' must keep both halves."""
+    model = geo.BorderModel.build(data.find_country("Russia", "110m"), "full", "mainland")
+    tip = Point(geo.transformer(4326, model.crs).transform(-175.0, 66.5))   # east of the antimeridian
+    assert model.ring_poly_m.contains(tip)
