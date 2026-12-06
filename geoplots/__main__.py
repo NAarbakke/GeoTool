@@ -39,7 +39,8 @@ def _write(spec, outputs) -> list[Path]:
 
 
 def _common(p):
-    p.add_argument("--theme", default="midnight", help="midnight | paper | neon | atlas | mono")
+    p.add_argument("--theme", default="midnight",
+                   help="midnight | paper | neon | atlas | mono | forsvaret | forsvaret_natt")
     p.add_argument("-o", "--output", action="append", help="output file(s): .png .svg .pdf .html .gif")
     p.add_argument("--title")
     p.add_argument("--subtitle")
@@ -144,7 +145,8 @@ def cmd_list(a):
 
 def cmd_terrain(a):
     from .spec import Spec
-    country = {"name": a.country, "border": a.border, "rings_out_km": _floats(a.rings), "rings_in_km": _floats(a.inner)}
+    country = {"name": a.country, "border": a.border, "parts": a.parts, "rings_out_km": _floats(a.rings),
+               "rings_in_km": _floats(a.inner)}
     terrain = {"style": a.style}
     for k in ("exaggeration", "height_scale", "line_count", "azimuth", "altitude", "view_elev", "view_azim"):
         v = getattr(a, k)
@@ -228,6 +230,7 @@ def build_parser():
     p.add_argument("--country", required=True)
     p.add_argument("--style", default="hillshade", choices=["ridgeline", "hillshade", "tilted3d", "pyvista"])
     p.add_argument("--border", default="full", choices=["full", "land", "coast"])
+    p.add_argument("--parts", default="all", choices=["all", "mainland"])
     p.add_argument("--rings", default="")
     p.add_argument("--inner", default="")
     p.add_argument("--point", action="append")

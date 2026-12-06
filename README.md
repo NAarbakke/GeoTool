@@ -180,6 +180,17 @@ The example specs are in `configs/examples/`:
 `neon` (near-black with magenta/cyan multi-pass glow), `atlas` (pale-blue ocean, beige land, graticule)
 and `mono` (greyscale for print).
 
+Two themes use the Forsvaret colour palette ("Forsvarets farger"), with the exact hex values from
+the palette PDF. The colours are defined once as `FORSVARET` in `geoplots/styles.py`:
+
+- `forsvaret` (light): Lys grønn background, Lys blå sea, Beige neighbours, rings in
+  Deep ocean → Seagreen → Sky, routes in Soil, and terrain in Freshwater → Cold breeze → Beige → Earth.
+- `forsvaret_natt` (dark): Sort background, Deep ocean country fill with a Light sky edge, glowing rings in
+  Gul → Koral → Lavender, routes in Gul, and Teal / Seagreen neighbours.
+
+Example: `configs/showcase/norge.toml`, or
+`python -m geoplots rings --country Norway --parts mainland --rings 50,150,300 --theme forsvaret_natt -o out/norge.png`.
+
 The kit includes no Inter Light weight, so `paper` gets its restraint from colour and thin lines
 in Inter Regular instead.
 

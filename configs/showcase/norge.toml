@@ -1,0 +1,38 @@
+title = "Norge · avstand fra grensen"
+subtitle = "Ringer 50 / 150 / 300 km fra fastlandets grense og kyst · geodetiske avstander"
+theme = "forsvaret"
+output = ["out/showcase/norge.png", "out/showcase/norge.html"]
+scale = "50m"
+
+[country]
+name = "Norway"
+border = "full"
+parts = "mainland"
+rings_out_km = [50, 150, 300]
+ring_style = "gradient"
+
+[[points]]
+name = "Oslo"
+[[points]]
+name = "Bergen"
+[[points]]
+name = "Trondheim"
+[[points]]
+name = "Tromsø"
+[[points]]
+name = "Kirkenes"
+lat = 69.727
+lon = 30.045
+
+[[lines]]
+from = "Oslo"
+to = "Tromsø"
+[[lines]]
+from = "Tromsø"
+to = "Kirkenes"
+
+[options]
+show_cities_min_pop = 0
+ring_label_bearing = 250
+dpi = 160
+size_in = [9, 11]

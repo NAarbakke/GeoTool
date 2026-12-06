@@ -8,3 +8,5 @@ data/elevation/cache/
 data/elevation/*.nc
 data/elevation/*.part
 tmp/
+.DS_Store
+visuals/

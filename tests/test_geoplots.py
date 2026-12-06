@@ -219,3 +219,28 @@ def test_antimeridian_split_country_is_fused():
     model = geo.BorderModel.build(data.find_country("Russia", "110m"), "full", "mainland")
     tip = Point(geo.transformer(4326, model.crs).transform(-175.0, 66.5))   # east of the antimeridian
     assert model.ring_poly_m.contains(tip)
+
+
+@pytest.mark.parametrize("theme", ["midnight", "paper", "neon", "atlas", "mono", "forsvaret", "forsvaret_natt"])
+def test_every_theme_renders(tmp_path, theme):
+    from geoplots.render_static import render
+    from geoplots.styles import THEMES
+    assert theme in THEMES
+    spec = Spec.from_dict({"title": theme, "theme": theme,
+                           "country": {"name": "Norway", "parts": "mainland", "rings_out_km": [50, 150]},
+                           "points": [{"name": "Oslo"}, {"name": "Bergen"}], "lines": [{"from": "Oslo", "to": "Bergen"}],
+                           "options": {"dpi": 50, "size_in": [5, 6]}})
+    assert render(spec, [str(tmp_path / f"{theme}.png")])[0].stat().st_size > 5_000
+
+
+def test_forsvaret_palette_exact():
+    """The Forsvaret themes use only colours from 'Forsvarets farger'."""
+    from geoplots.styles import FORSVARET, THEMES
+    palette = {v.lower() for v in FORSVARET.values()}
+    assert len(palette) == 21
+    for name in ("forsvaret", "forsvaret_natt"):
+        for k, v in THEMES[name].items():
+            vals = v if isinstance(v, list) else [v]
+            for c in vals:
+                if isinstance(c, str) and c.startswith("#"):
+                    assert c[:7].lower() in palette, (name, k, c)

@@ -15,6 +15,19 @@ from matplotlib.colors import LinearSegmentedColormap, to_rgba
 
 from .data import VENDOR
 
+# Forsvaret colour palette ("Forsvarets farger", visuals/FARGEPALETT). Exact hex values from the PDF.
+FORSVARET = {
+    # hovedfarger (primary)
+    "sort": "#191B21", "lys_gronn": "#F1F2F0", "gronn": "#C6C7C4", "lys_bla": "#E2E6E9",
+    "beige": "#E3DDD8", "lys_gra": "#F5F7F8", "lys_beige": "#EDE9E8", "gul": "#EFBD4E",
+    # støttefarger (supporting)
+    "deep_ocean": "#123C69", "sea": "#557A95", "sky": "#7BB2CB", "light_sky": "#ABD8F9",
+    "soil": "#8D5F5F", "earth": "#BD9090", "koral": "#EE8C8C", "dusk": "#FCC7C7",
+    "teal": "#254E58", "seagreen": "#457E8C", "freshwater": "#88BDBC", "cold_breeze": "#CDF1E9",
+    "lavender": "#D9C3DA",
+}
+F = FORSVARET
+
 FONT_BODY = "Inter"
 FONT_DISPLAY = "Inter Display"
 _registered = False
@@ -176,6 +189,56 @@ THEMES: dict[str, dict] = {
         "terrain_halo": "#ffffffcc",
         "tilted_bg": "#ffffff", "tilted_sea": "#a8a8a8", "tilted_text": "#000000", "tilted_subtext": "#555555",
         "ridge_bg": "#ffffff", "ridge_line": "#000000", "ridge_text": "#000000", "ridge_subtext": "#666666",
+    },
+
+    # ---- Forsvaret palette ------------------------------------------------------------
+    "forsvaret": {
+        **BASE, "label": "Forsvaret",
+        "bg": F["lys_gronn"], "ocean": F["lys_bla"], "land": F["lys_beige"],
+        "neighbour": F["beige"], "neighbour_edge": F["gronn"], "neighbour_lw": 0.5,
+        "country": F["lys_gra"], "country_edge": F["sort"], "country_lw": 1.1,
+        "border_highlight": F["koral"],
+        "lakes": F["lys_bla"], "rivers": F["sky"], "rivers_lw": 0.4, "states_edge": F["gronn"],
+        "graticule": F["sea"] + "33", "graticule_lw": 0.4,
+        "ring_cmap": [F["deep_ocean"], F["seagreen"], F["sky"]], "ring_cmap_range": (0.0, 1.0),
+        "ring_ls": (0, (5, 3)), "ring_lw": 1.1, "band_alpha": 0.10, "bands_alpha": 0.18,
+        "line": F["soil"], "line_lw": 1.8, "point": F["soil"], "point_edge": F["lys_gra"],
+        "city": F["sea"], "city_label": F["teal"],
+        "label": F["sort"], "label_halo": F["lys_gra"],
+        "title": F["sort"], "subtitle": F["sea"], "credit": F["sea"], "title_weight": "bold",
+        "legend_bg": F["lys_gra"] + "ee", "legend_text": F["sort"],
+        "terrain_land": [F["freshwater"], F["cold_breeze"], F["beige"], F["earth"], F["lys_gra"]],
+        "terrain_sea": [F["deep_ocean"], F["sea"], F["light_sky"]],
+        "terrain_overlay": F["sort"], "terrain_border": F["gul"], "terrain_line": F["koral"],
+        "terrain_halo": F["lys_gra"] + "cc",
+        "tilted_bg": F["lys_gronn"], "tilted_sea": F["sky"], "tilted_text": F["sort"], "tilted_subtext": F["sea"],
+        "ridge_bg": F["lys_gronn"], "ridge_line": F["sort"], "ridge_sea_alpha": 0.15,
+        "ridge_text": F["sort"], "ridge_subtext": F["sea"],
+    },
+    "forsvaret_natt": {
+        **BASE, "label": "Forsvaret natt",
+        "bg": F["sort"], "ocean": F["sort"], "land": None,
+        "neighbour": F["teal"] + "66", "neighbour_edge": F["seagreen"] + "99", "neighbour_lw": 0.5,
+        "country": F["deep_ocean"], "country_edge": F["light_sky"], "country_lw": 1.3,
+        "border_highlight": F["gul"],
+        "lakes": F["sort"], "rivers": F["teal"], "states_edge": F["seagreen"],
+        "graticule": F["lys_gra"] + "12",
+        "ring_cmap": [F["gul"], F["koral"], F["lavender"]], "ring_cmap_range": (0.0, 1.0),
+        "ring_ls": (0, (4, 3)), "ring_lw": 1.2, "band_alpha": 0.08, "bands_alpha": 0.16,
+        "ring_label_bg": F["sort"],
+        "glow": True, "glow_passes": ((5.0, 0.07), (2.5, 0.18), (1.0, 1.0)),
+        "line": F["gul"], "line_lw": 1.6, "point": F["gul"], "point_edge": F["lys_gra"],
+        "city": F["sky"], "city_label": F["lys_bla"],
+        "label": F["lys_gra"], "label_halo": F["sort"],
+        "title": F["lys_gra"], "subtitle": F["sky"], "credit": F["sea"],
+        "legend_bg": F["sort"] + "dd", "legend_text": F["lys_gra"],
+        "terrain_land": [F["teal"], F["seagreen"], F["freshwater"], F["beige"], F["lys_gra"]],
+        "terrain_sea": [F["sort"], F["deep_ocean"], F["sea"]],
+        "terrain_overlay": F["lys_gra"], "terrain_border": F["gul"], "terrain_line": F["koral"],
+        "terrain_halo": F["sort"] + "aa",
+        "tilted_bg": F["sort"], "tilted_sea": F["deep_ocean"], "tilted_text": F["lys_gra"], "tilted_subtext": F["sky"],
+        "ridge_bg": F["sort"], "ridge_line": F["light_sky"], "ridge_sea_alpha": 0.16,
+        "ridge_text": F["lys_gra"], "ridge_subtext": F["sky"],
     },
 }
 

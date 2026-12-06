@@ -144,6 +144,8 @@ def render_ridgeline(sc: Scene, theme, outputs, size, dpi):
         for xy in parts:
             if len(xy) < 2:
                 continue
+            if xy[:, 0].max() < x0 or xy[:, 0].min() > x1 or xy[:, 1].max() < y0 or xy[:, 1].min() > y1:
+                continue                     # outside the view (e.g. a distant island of the country)
             xy = densify_xy(xy, col_res)
             zz = np.clip(np.nan_to_num(z_along(sc, dem, xy)), 0, None)
             ax.plot(xy[:, 0], xy[:, 1] + zz * scale, color=col, lw=1.3 if kind != "ring" else 1.0,
